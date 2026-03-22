@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Trinity Travels | NYC Cherry Blossom Trip — Lexington & Louisville, KY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDF4;--bg-card:#FFFFFF;--bg-elevated:#F5F7FA;
+  --border:#D0D7E2;--border-light:#BFC8D6;
+  --white:#1B2A4A;--text-gray:#4A5568;--text-muted:#7A8599;
+  --gold:#B8953F;--gold-light:#C5A55A;--gold-muted:rgba(197,165,90,.1);
+  --green:#1A8A45;--green-light:#22B95A;
+  --navy:#1B2A4A;--navy-light:#2D4268;
+  --red-muted:#C0392B;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--navy);line-height:1.5;overflow-x:hidden;padding-bottom:80px}
+.urgency-banner{position:sticky;top:0;z-index:100;background:var(--navy);padding:10px 16px;text-align:center;font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.urgency-banner .tag{background:var(--gold);padding:2px 8px;border-radius:4px;font-family:var(--font-display);font-size:14px;letter-spacing:1px;color:#fff}
+.header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-card)}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:3px;color:var(--navy);text-decoration:none}
+.logo-sub{font-family:var(--font-body);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-gray);display:block;margin-top:-2px}
+.menu-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;width:40px;height:40px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;cursor:pointer;gap:5px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px}
+.side-nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:200;opacity:0;visibility:hidden;transition:all .3s}
+.side-nav-overlay.open{opacity:1;visibility:visible}
+.side-nav{position:fixed;top:0;left:0;width:280px;max-width:85%;height:100vh;background:#1B2A4A;border-right:1px solid #2D4268;z-index:201;transform:translateX(-100%);transition:transform .3s;display:flex;flex-direction:column}
+.side-nav.open{transform:translateX(0)}
+.side-nav-header{padding:20px;border-bottom:1px solid #2D4268;display:flex;justify-content:space-between;align-items:center}
+.side-nav-title{font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--gold-light)}
+.side-nav-close{width:36px;height:36px;background:#2D4268;border:1px solid #3A5080;border-radius:8px;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.side-nav-links{flex:1;padding:20px;display:flex;flex-direction:column;gap:8px}
+.side-nav-link{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#2D4268;border:1px solid #3A5080;border-radius:10px;font-weight:500;font-size:14px;color:#fff;text-decoration:none;transition:all .2s}
+.side-nav-link:hover{background:#3A5080;border-color:#4A6090}
+.side-nav-footer{padding:16px 20px;border-top:1px solid #2D4268;font-size:11px;color:rgba(255,255,255,.5);text-align:center}
+.hero{padding:24px 16px;max-width:480px;margin:0 auto}
+.hero-badge{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:16px}
+.hero-badge .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}
+.headline{font-family:var(--font-display);font-size:38px;letter-spacing:2px;line-height:.95;text-align:center;margin-bottom:12px}
+.headline span{color:var(--gold)}
+.subhead{text-align:center;font-size:14px;color:var(--text-gray);margin-bottom:20px;line-height:1.6}
+.subhead strong{color:var(--gold)}
+.hero-image{width:100%;border-radius:12px;overflow:hidden;margin-bottom:20px;box-shadow:0 4px 16px rgba(27,42,74,.12);position:relative}
+.hero-image img{width:100%;height:auto;display:block;max-height:280px;object-fit:cover}
+.hero-image .img-badge{position:absolute;top:10px;left:10px;background:var(--gold);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.price-block{text-align:center;margin-bottom:16px}
+.price-row{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:4px}
+.price-old{font-size:18px;color:var(--text-muted);text-decoration:line-through}
+.price-current{font-family:var(--font-display);font-size:48px;letter-spacing:2px}
+.price-save{background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+.price-note{font-size:13px;color:var(--text-gray)}
+.cta-primary{width:100%;min-height:56px;background:var(--gold);color:#fff;border:none;border-radius:12px;font-family:var(--font-display);font-size:20px;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;transition:transform .15s,background .2s;text-decoration:none}
+.cta-primary:active{transform:scale(.98)}
+.cta-primary:hover{background:var(--gold-light)}
+.cta-waitlist{background:var(--navy);color:#fff}
+.cta-waitlist:hover{background:var(--navy-light)}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:16px;font-size:11px;color:var(--text-gray);flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:4px}
+.trust-item svg{width:14px;height:14px;fill:var(--gold)}
+.boarding-strip{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.boarding-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;box-shadow:0 1px 4px rgba(27,42,74,.06)}
+.boarding-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.boarding-card strong{font-size:14px}
+.boarding-card span{font-size:12px;color:var(--text-gray)}
+.section{padding:32px 16px;border-top:1px solid var(--border)}
+.section-inner{max-width:480px;margin:0 auto}
+.section-title{font-family:var(--font-display);font-size:24px;letter-spacing:2px;text-align:center;margin-bottom:6px}
+.section-sub{font-size:13px;color:var(--text-gray);text-align:center;margin-bottom:20px}
+.included-list{display:flex;flex-direction:column;gap:10px}
+.included-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;font-size:14px;box-shadow:0 1px 4px rgba(27,42,74,.06)}
+.included-icon{width:32px;height:32px;background:var(--gold-muted);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.included-item strong{display:block;margin-bottom:2px}
+.included-item .desc{font-size:12px;color:var(--text-gray);line-height:1.5}
+.how-steps{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.how-step{display:flex;gap:14px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 4px rgba(27,42,74,.06)}
+.step-num{width:36px;height:36px;background:var(--gold-muted);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;color:var(--gold);flex-shrink:0}
+.how-step h3{font-size:14px;font-weight:700;margin-bottom:3px}
+.how-step p{font-size:12px;color:var(--text-gray);line-height:1.5}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 16px;text-align:center;box-shadow:0 1px 4px rgba(27,42,74,.06)}
+.stat-num{font-family:var(--font-display);font-size:32px;letter-spacing:1px;color:var(--gold);line-height:1;margin-bottom:6px}
+.stat-label{font-size:11px;color:var(--text-gray);line-height:1.4}
+.compare-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:20px;box-shadow:0 1px 4px rgba(27,42,74,.06)}
+.compare-col-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.compare-col-head div{padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);text-align:center}
+.compare-col-head div:first-child{border-right:1px solid var(--border)}
+.compare-col-head div:last-child{color:var(--gold)}
+.compare-rows{display:grid;grid-template-columns:1fr 1fr}
+.compare-rows .cell{padding:10px 16px;font-size:13px;border-bottom:1px solid var(--border);text-align:center}
+.compare-rows .cell:nth-child(odd){border-right:1px solid var(--border);color:var(--text-gray)}
+.compare-rows .cell:nth-child(even){color:var(--white)}
+.compare-rows .cell.total{font-family:var(--font-display);font-size:22px;letter-spacing:1px;border-bottom:none;padding:14px 16px}
+.compare-rows .cell.total.old{color:var(--red-muted);text-decoration:line-through}
+.compare-rows .cell.total.new{color:var(--gold)}
+.compare-source{padding:8px 16px 14px;font-size:10px;color:var(--text-muted);text-align:center;line-height:1.5}
+.savings-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(27,42,74,.06)}
+.savings-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--border)}
+.savings-row:last-child{border-bottom:none;padding-top:12px;margin-top:4px}
+.savings-row .l{color:var(--text-gray)}
+.savings-row .v{color:var(--gold);font-weight:600}
+.savings-row.final .l{color:var(--navy);font-weight:700}
+.savings-row.final .v{font-size:16px}
+.referral-section{padding:32px 16px;border-top:1px solid var(--border);background:linear-gradient(180deg, var(--bg) 0%, #E0E8D8 50%, var(--bg) 100%)}
+.referral-inner{max-width:480px;margin:0 auto}
+.referral-card{background:var(--bg-card);border:2px solid var(--gold);border-radius:16px;padding:28px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(184,149,63,.15)}
+.referral-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold))}
+.referral-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold-muted);border:1px solid rgba(184,149,63,.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.referral-card h2{font-family:var(--font-display);font-size:30px;letter-spacing:2px;line-height:1;margin-bottom:4px}
+.referral-card h2 .gold{color:var(--gold)}
+.referral-card>.sub{font-size:14px;color:var(--text-gray);margin-bottom:20px;line-height:1.6}
+.referral-tiers{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;text-align:left}
+.tier{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px}
+.tier-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tier-icon.bronze{background:rgba(205,127,50,.12)}
+.tier-icon.silver{background:rgba(150,150,150,.12)}
+.tier-icon.gold-tier{background:var(--gold-muted)}
+.tier-icon.diamond{background:rgba(26,138,69,.1)}
+.tier-info{flex:1}
+.tier-info strong{display:block;font-size:13px;margin-bottom:1px}
+.tier-info span{font-size:11px;color:var(--text-gray)}
+.tier-save{font-family:var(--font-display);font-size:18px;letter-spacing:1px;color:var(--gold);flex-shrink:0}
+.referral-math{background:var(--navy);color:#fff;border-radius:10px;padding:16px;margin-bottom:16px;text-align:center}
+.referral-math .headline-sm{font-family:var(--font-display);font-size:22px;letter-spacing:1.5px;margin-bottom:4px}
+.referral-math .headline-sm .gold{color:var(--gold-light)}
+.referral-math p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5}
+.referral-card .fine{font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.5}
+.mid-cta{padding:24px 16px;text-align:center}
+.mid-cta-inner{max-width:480px;margin:0 auto}
+.urgency-text{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--gold);margin-bottom:12px}
+.urgency-text .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 0;background:none;border:none;color:var(--white);font-family:var(--font-body);font-size:14px;font-weight:500;text-align:left;cursor:pointer;gap:12px}
+.faq-toggle{font-size:18px;color:var(--text-muted);transition:transform .2s;flex-shrink:0}
+.faq-item.open .faq-toggle{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.faq-item.open .faq-answer{max-height:260px}
+.faq-answer-content{padding-bottom:14px;font-size:13px;color:var(--text-gray);line-height:1.6}
+.guarantee{padding:32px 16px;border-top:1px solid var(--border);text-align:center}
+.guarantee-inner{max-width:480px;margin:0 auto}
+.guarantee-icon{width:56px;height:56px;background:var(--gold-muted);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px}
+.guarantee h3{font-family:var(--font-display);font-size:20px;letter-spacing:1px;margin-bottom:6px}
+.guarantee p{font-size:13px;color:var(--text-gray);max-width:320px;margin:0 auto;line-height:1.6}
+.footer{padding:24px 16px;border-top:1px solid var(--border);text-align:center}
+.footer-links{display:flex;justify-content:center;gap:20px;font-size:12px;flex-wrap:wrap}
+.footer-links a{color:var(--text-muted);text-decoration:none}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{margin-top:10px;font-size:11px;color:var(--text-muted)}
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--navy);border-top:1px solid #2D4268;padding:12px 16px;display:flex;align-items:center;gap:12px;transform:translateY(100%);transition:transform .3s}
+.sticky-cta.visible{transform:translateY(0)}
+.sticky-price{flex-shrink:0}
+.sticky-price .old{font-size:12px;color:rgba(255,255,255,.5);text-decoration:line-through}
+.sticky-price .current{font-family:var(--font-display);font-size:22px;letter-spacing:1px;color:#fff}
+.sticky-cta .cta-btn{flex:1;min-height:48px;background:var(--gold);color:#fff;border:none;border-radius:10px;font-family:var(--font-display);font-size:16px;letter-spacing:1px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.popup-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:300;opacity:0;visibility:hidden;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.popup-bg.show{opacity:1;visibility:visible}
+.popup-box{background:#fff;border:1px solid var(--border);border-radius:16px;max-width:380px;width:92%;padding:28px 24px;text-align:center;transform:translateY(15px);transition:transform .3s;box-shadow:0 20px 60px rgba(0,0,0,.15);position:relative}
+.popup-bg.show .popup-box{transform:translateY(0)}
+.popup-x{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer}
+.popup-box h3{font-family:var(--font-display);font-size:28px;letter-spacing:1px;margin-bottom:4px;color:var(--navy)}
+.popup-box h3 span{color:var(--gold)}
+.popup-box>p{font-size:13px;color:var(--text-gray);margin-bottom:16px}
+.popup-box input{width:100%;padding:12px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;font-family:var(--font-body);font-size:14px;color:var(--navy);margin-bottom:8px;outline:none}
+.popup-box input:focus{border-color:var(--gold)}
+.popup-box input::placeholder{color:var(--text-muted)}
+.popup-box button[type=submit]{width:100%;min-height:48px;background:var(--gold);color:#fff;border:none;border-radius:10px;font-family:var(--font-display);font-size:18px;letter-spacing:1px;cursor:pointer;margin-top:4px}
+.popup-fine{font-size:11px;color:var(--text-muted);margin-top:8px}
+@media(min-width:640px){
+  .sticky-cta{max-width:480px;left:50%;transform:translateX(-50%) translateY(100%);border-radius:14px 14px 0 0}
+  .sticky-cta.visible{transform:translateX(-50%) translateY(0)}
+}
+</style>
+</head>
+<body>
+<div class="urgency-banner">🌸 Waitlist Open — Only 56 Seats Per Trip <span class="tag">SPRING 2026</span></div>
+<div class="header">
+  <a href="#" class="logo">TRINITY TRAVELS<span class="logo-sub">Overnight Bus Trips</span></a>
+  <button class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+</div>
+<div class="side-nav-overlay" id="navOverlay">
+  <div class="side-nav" id="sideNav">
+    <div class="side-nav-header">
+      <div class="side-nav-title">TRINITY TRAVELS</div>
+      <button class="side-nav-close" id="navClose">×</button>
+    </div>
+    <div class="side-nav-links">
+      <a href="#" class="side-nav-link">🏠 Home</a>
+      <a href="#how" class="side-nav-link" onclick="closeNav()">🚌 How It Works</a>
+      <a href="#included" class="side-nav-link" onclick="closeNav()">✅ What's Included</a>
+      <a href="#stats" class="side-nav-link" onclick="closeNav()">🛡️ Safety & Trust</a>
+      <a href="#referral" class="side-nav-link" onclick="closeNav()">🎁 Bring Friends, Ride Free</a>
+      <a href="#faq" class="side-nav-link" onclick="closeNav()">❓ FAQ</a>
+      <a href="#" class="side-nav-link" onclick="closeNav();goToWaitlist()" style="background:var(--gold);color:#fff;border-color:transparent">📍 Join Waitlist — $25 Off</a>
+    </div>
+    <div class="side-nav-footer">Serving Lexington & Louisville, KY<br>© 2026 Trinity Travels LLC</div>
+  </div>
+</div>
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Waitlist Now Open — Get $25 Off</div>
+  <h1 class="headline">NYC <span>CHERRY BLOSSOM</span> WHIRLWIND</h1>
+  <p class="subhead">Overnight bus trip from <strong>Lexington</strong> & <strong>Louisville, KY</strong>. Board Friday evening. Wake up in Manhattan. Explore all day. Ride home overnight. No hotel. No driving.</p>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&q=80" alt="New York City in Spring">
+    <div class="img-badge">🌸 Spring 2026</div>
+  </div>
+  <div class="price-block">
+    <div class="price-row">
+      <span class="price-old">$275</span>
+      <span class="price-current">$250</span>
+      <span class="price-save">SAVE $25</span>
+    </div>
+    <div class="price-note">per person · waitlist members get $25 off automatically</div>
+  </div>
+  <a href="#" class="cta-primary" onclick="goToWaitlist();return false;">JOIN THE WAITLIST — GET $25 OFF →</a>
+  <div class="trust-row">
+    <span class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg> FMCSA Verified</span>
+    <span class="trust-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> $5M+ Insured</span>
+    <span class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> 56 Seats Only</span>
+  </div>
+  <div class="boarding-strip">
+    <div class="boarding-card"><span class="boarding-dot"></span><div><strong>Lexington, KY</strong> <span>· Pickup time TBA</span></div></div>
+    <div class="boarding-card"><span class="boarding-dot"></span><div><strong>Louisville, KY</strong> <span>· Pickup time TBA</span></div></div>
+  </div>
+</section>
+<section class="section" id="included">
+  <div class="section-inner">
+    <h2 class="section-title">WHAT'S INCLUDED</h2>
+    <p class="section-sub">Everything you need. One ticket. One price.</p>
+    <div class="included-list">
+      <div class="included-item"><div class="included-icon">🚌</div><div><strong>Deluxe Motorcoach</strong><div class="desc">Reclining seats, charging outlets, WiFi, on-board restroom</div></div></div>
+      <div class="included-item"><div class="included-icon">🍿</div><div><strong>Snack Bag & Water</strong><div class="desc">Every passenger gets a snack bag and bottled water for the ride</div></div></div>
+      <div class="included-item"><div class="included-icon">🌅</div><div><strong>Morning Freshen-Up Stop</strong><div class="desc">Scheduled stop before Manhattan so you can change and start the day fresh</div></div></div>
+      <div class="included-item"><div class="included-icon">👤</div><div><strong>Trip Host On Board</strong><div class="desc">Your Trinity Travels host rides with you and coordinates the entire trip</div></div></div>
+      <div class="included-item"><div class="included-icon">📋</div><div><strong>Pre-Trip Info Packet</strong><div class="desc">NYC tips, restaurant suggestions, meetup times, packing guide</div></div></div>
+      <div class="included-item"><div class="included-icon">🌸</div><div><strong>Full Day in NYC</strong><div class="desc">Central Park blossoms, Brooklyn Botanic Garden, Times Square, 5th Avenue, and more</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="how">
+  <div class="section-inner">
+    <h2 class="section-title">HOW IT WORKS</h2>
+    <p class="section-sub">Four steps. No hotel. No driving. No stress.</p>
+    <div class="how-steps">
+      <div class="how-step"><div class="step-num">1</div><div><h3>Join the Waitlist Now</h3><p>Sign up today and lock in your $25 discount. No payment required — you'll be first to know when booking goes live.</p></div></div>
+      <div class="how-step"><div class="step-num">2</div><div><h3>Book Your Seat When We Open</h3><p>Pick your boarding city — Lexington or Louisville. A $75 deposit reserves your spot. Balance due 30 days before departure.</p></div></div>
+      <div class="how-step"><div class="step-num">3</div><div><h3>Board the Bus & Sleep</h3><p>Show up Friday evening. We check you in and hand you a snack bag. Reclining seats, outlets, and a restroom. You sleep while we drive.</p></div></div>
+      <div class="how-step"><div class="step-num">4</div><div><h3>Explore NYC All Day</h3><p>We make a morning freshen-up stop, then drop you off in Manhattan. Full day exploring. Saturday evening, board the bus and sleep your way home.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="stats" style="background:var(--bg)">
+  <div class="section-inner">
+    <h2 class="section-title">SAFE. AFFORDABLE. SIMPLE.</h2>
+    <p class="section-sub">Motorcoach travel is one of the safest ways to get anywhere.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">60×</div><div class="stat-label">safer than driving yourself per passenger mile</div></div>
+      <div class="stat-card"><div class="stat-num">$5M+</div><div class="stat-label">insurance on every charter partner we book</div></div>
+      <div class="stat-card"><div class="stat-num">56</div><div class="stat-label">seats per trip — limited availability</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">boarding cities — Lexington + Louisville</div></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title">ONE TICKET REPLACES ALL OF THIS</h2>
+    <p class="section-sub">Here's what a DIY weekend trip to NYC actually costs from Kentucky.</p>
+    <div class="compare-card">
+      <div class="compare-col-head"><div>DRIVING YOURSELF</div><div>TRINITY TRAVELS</div></div>
+      <div class="compare-rows">
+        <div class="cell">Hotel (1 night) · $317</div><div class="cell">You sleep on bus ✓</div>
+        <div class="cell">Gas (round trip) · $175</div><div class="cell">Included ✓</div>
+        <div class="cell">Tolls & Congestion · $65</div><div class="cell">Included ✓</div>
+        <div class="cell">NYC Parking (1 day) · $55</div><div class="cell">Included ✓</div>
+        <div class="cell">18 hrs driving fatigue</div><div class="cell">You sleep ✓</div>
+        <div class="cell total old">$612+</div><div class="cell total new">$240</div>
+      </div>
+      <div class="compare-source">Hotel: NYC Comptroller 2025 avg daily rate ($317). Gas: Travelmath Lex→NYC round trip at avg fuel prices. Tolls: WV/PA/NJ Turnpikes + GW Bridge + NYC $9 congestion toll. Parking: Manhattan garage daily avg (SpotHero/CoStar). Trinity price reflects waitlist discount + 1 referral.</div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title">YOUR PRICE DROPS EVEN MORE</h2>
+    <p class="section-sub">Stack your savings — waitlist + referrals.</p>
+    <div class="savings-card">
+      <div class="savings-row"><span class="l">Base ticket price</span><span class="v">$275</span></div>
+      <div class="savings-row"><span class="l">Waitlist member discount</span><span class="v">−$25</span></div>
+      <div class="savings-row"><span class="l">Refer 1 friend who books</span><span class="v">−$10</span></div>
+      <div class="savings-row final"><span class="l">Your price</span><span class="v">$240</span></div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;line-height:1.5">Every friend you refer who books a seat saves you another $10. The more friends you bring, the less you pay.</p>
+  </div>
+</section>
+<section class="referral-section" id="referral">
+  <div class="referral-inner">
+    <div class="referral-card">
+      <div class="referral-badge">🎁 Exclusive Offer</div>
+      <h2>BRING FRIENDS.<br><span class="gold">RIDE FOR LESS.</span></h2>
+      <p class="sub">Every friend you invite who books a seat earns you $10 off your ticket. The more people you bring, the less you pay — all the way down to free.</p>
+      <div class="referral-tiers">
+        <div class="tier">
+          <div class="tier-icon bronze">👤</div>
+          <div class="tier-info"><strong>Bring 1 Friend</strong><span>You both save — $10 off your ticket</span></div>
+          <div class="tier-save">$240</div>
+        </div>
+        <div class="tier">
+          <div class="tier-icon silver">👥</div>
+          <div class="tier-info"><strong>Bring 5 Friends</strong><span>$50 off — a weekend in NYC for $200</span></div>
+          <div class="tier-save">$200</div>
+        </div>
+        <div class="tier">
+          <div class="tier-icon gold-tier">🌟</div>
+          <div class="tier-info"><strong>Bring 10 Friends</strong><span>$100 off — NYC for the price of dinner</span></div>
+          <div class="tier-save">$150</div>
+        </div>
+        <div class="tier">
+          <div class="tier-icon diamond">🏆</div>
+          <div class="tier-info"><strong>Bring 25 Friends</strong><span>You filled half the bus — your trip is FREE</span></div>
+          <div class="tier-save">FREE</div>
+        </div>
+      </div>
+      <div class="referral-math">
+        <div class="headline-sm">FILL THE BUS = <span class="gold">FREE TRIP</span></div>
+        <p>Your church group. Your gym crew. Your coworkers. Your girls' group chat. 25 people saying yes means you ride to NYC for free. Join the waitlist and we'll give you a referral link to share.</p>
+      </div>
+      <a href="#" class="cta-primary" onclick="goToWaitlist();return false;" style="margin-bottom:0">JOIN THE WAITLIST & START REFERRING →</a>
+      <p class="fine">$25 waitlist discount + $10 per friend who books = your ticket drops with every referral. Friends must complete a booking. No cap on savings.</p>
+    </div>
+  </div>
+</section>
+<section class="mid-cta">
+  <div class="mid-cta-inner">
+    <div class="urgency-text"><span class="dot"></span> 56 seats per trip — waitlist is filling up</div>
+    <a href="#" class="cta-primary cta-waitlist" onclick="goToWaitlist();return false;">JOIN THE WAITLIST — $25 OFF YOUR FIRST TRIP →</a>
+    <div class="trust-row" style="margin-top:12px">
+      <span class="trust-item"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg> No payment required</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Free to join the waitlist</span>
+    </div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="section-inner">
+    <h2 class="section-title">FREQUENTLY ASKED</h2>
+    <div class="faq-item"><button class="faq-question">What does joining the waitlist do?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">You'll be first to know when booking opens. Waitlist members automatically get $25 off their first trip. No payment is collected until you actually book a seat — the waitlist is completely free to join.</div></div></div>
+    <div class="faq-item"><button class="faq-question">How does the referral program work?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Every friend you refer who books a seat saves you $10 off your ticket. Bring 5 friends = $50 off. Bring 25 = you ride free. You'll get a personal referral link when you join the waitlist.</div></div></div>
+    <div class="faq-item"><button class="faq-question">Can I actually sleep on the bus?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Yes. The motorcoaches have reclining seats, climate control, and charging outlets at every seat. Most passengers bring a blanket and neck pillow. The buses are built for overnight travel.</div></div></div>
+    <div class="faq-item"><button class="faq-question">Is overnight bus travel safe?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Motorcoach travel is 60 times safer per passenger mile than driving. Every charter carrier we use is FMCSA-verified with $5M+ insurance. All drivers hold CDL licenses with passenger endorsements.</div></div></div>
+    <div class="faq-item"><button class="faq-question">What's included in the ticket price?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Round-trip motorcoach with reclining seats, outlets, WiFi, and restroom. Snack bag and water. Morning freshen-up stop. Trinity Travels trip host on board. Pre-trip info packet with destination tips.</div></div></div>
+    <div class="faq-item"><button class="faq-question">What if I need the restroom?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Every motorcoach has an on-board restroom. We also make scheduled rest stops along the route.</div></div></div>
+    <div class="faq-item"><button class="faq-question">Can I sit with my group?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Yes. We create seating charts for every trip to keep groups together. Let us know who you're traveling with when you book.</div></div></div>
+    <div class="faq-item"><button class="faq-question">What ages can ride?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">All ages 3 and up. Same price regardless of age. Children must be accompanied by an adult.</div></div></div>
+    <div class="faq-item"><button class="faq-question">What's the cancellation policy?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">When booking opens, the deposit is non-refundable and non-transferable. If Trinity Travels cancels a trip for any reason — including not meeting our minimum seat requirement — all payments are fully refunded.</div></div></div>
+    <div class="faq-item"><button class="faq-question">What should I bring?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Blanket, neck pillow, portable charger, comfortable clothes, and layers. One carry-on overhead and one suitcase under the bus. Full packing list in your pre-trip info packet.</div></div></div>
+    <div class="faq-item"><button class="faq-question">What if the trip doesn't fill up?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">We set a minimum seat requirement. If the minimum isn't met 14 days before departure, the trip is cancelled and all payments are fully refunded.</div></div></div>
+    <div class="faq-item"><button class="faq-question">Where do I park?<span class="faq-toggle">+</span></button><div class="faq-answer"><div class="faq-answer-content">Free parking at both Lexington and Louisville pickup locations. Addresses and parking instructions are in your pre-trip info packet.</div></div></div>
+  </div>
+</section>
+<section class="guarantee">
+  <div class="guarantee-inner">
+    <div class="guarantee-icon">🛡️</div>
+    <h3>YOUR TRIP IS PROTECTED</h3>
+    <p>Every charter partner is FMCSA-verified with active USDOT numbers and $5M+ insurance. If we cancel a trip for any reason, you get a full refund. No risk.</p>
+  </div>
+</section>
+<div class="footer">
+  <div class="footer-links">
+    <a href="#">Home</a><a href="#faq">FAQ</a><a href="#">Terms</a><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Trinity Travels LLC · Lexington & Louisville, Kentucky</div>
+</div>
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-price"><div class="old">$275</div><div class="current">$250</div></div>
+  <a href="#" class="cta-btn" onclick="goToWaitlist();return false;">JOIN WAITLIST — $25 OFF →</a>
+</div>
+<div class="popup-bg" id="popBg">
+  <div class="popup-box">
+    <button class="popup-x" id="popX">×</button>
+    <h3><span>$25 OFF</span> YOUR FIRST TRIP</h3>
+    <p>Join the waitlist — be first to book when seats open and save $25 automatically.</p>
+    <form id="popForm">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Phone" required>
+      <button type="submit">JOIN THE WAITLIST →</button>
+    </form>
+    <div class="popup-fine">Free to join. No payment required. Trip announcements + your $25 discount only.</div>
+  </div>
+</div>
+<script>
+// GHL waitlist URL — replace with your actual GoHighLevel form/funnel link
+var GHL_WAITLIST_URL = '#';
+function goToWaitlist(){
+  // OPTION A: Redirect straight to GHL (uncomment line below and set URL above)
+  // window.location.href = GHL_WAITLIST_URL;
+  // OPTION B: Show popup form (current behavior — remove when GHL is ready)
+  document.getElementById('popBg').classList.add('show');
+}
+// Side nav
+var menuBtn=document.getElementById('menuBtn'),navOverlay=document.getElementById('navOverlay'),sideNav=document.getElementById('sideNav'),navClose=document.getElementById('navClose');
+function openNav(){navOverlay.classList.add('open');sideNav.classList.add('open')}
+function closeNav(){navOverlay.classList.remove('open');sideNav.classList.remove('open')}
+menuBtn.addEventListener('click',openNav);
+navClose.addEventListener('click',closeNav);
+navOverlay.addEventListener('click',function(e){if(e.target===navOverlay)closeNav()});
+// FAQ
+document.querySelectorAll('.faq-question').forEach(function(btn){btn.addEventListener('click',function(){var item=btn.parentElement;var was=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open')});if(!was)item.classList.add('open')})});
+// Sticky CTA
+var stickyCta=document.getElementById('stickyCta');
+var heroEl=document.querySelector('.hero');
+var heroObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){stickyCta.classList.remove('visible')}else{stickyCta.classList.add('visible')}})},{threshold:0});
+heroObs.observe(heroEl);
+// Popup auto-show
+var popBg=document.getElementById('popBg');
+setTimeout(function(){popBg.classList.add('show')},8000);
+document.getElementById('popX').addEventListener('click',function(){popBg.classList.remove('show')});
+popBg.addEventListener('click',function(e){if(e.target===popBg)popBg.classList.remove('show')});
+document.getElementById('popForm').addEventListener('submit',function(e){e.preventDefault();popBg.classList.remove('show');alert("You're on the waitlist! Check your email for your $25 discount code and referral link.")});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')popBg.classList.remove('show')});
+</script>
+</body>
+</html>
